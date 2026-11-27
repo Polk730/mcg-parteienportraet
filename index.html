@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MCG — Mouvement Citoyen Genevois | Parteienporträt</title>
 
-  <!-- Google Fonts: Syne (Kinetic Display), Space Grotesk (Swiss Headlines), JetBrains Mono (Data), Inter (Body) -->
+  <!-- Google Fonts: Syne, Space Grotesk, JetBrains Mono, Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
@@ -13,23 +13,18 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Three.js CDN for 3D Monolith & Parliament Node Sculpture -->
+  <!-- Three.js r128 CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
   <style>
     :root {
-      --bg-dark: #0D0D0C;
+      --bg-dark: #121211;
       --bg-light: #F4F2EC;
-      --ink-dark: #0D0D0C;
+      --ink-dark: #121211;
       --ink-light: #F4F2EC;
       --crimson: #D9232E;
-      --gold: #E5A910;
-      --muted-dark: #8E8C84;
-      --muted-light: #5C5A54;
-      --line-dark: rgba(244, 242, 236, 0.14);
-      --line-light: rgba(13, 13, 12, 0.14);
+      --gold: #E09F1F;
       --ease-kinetic: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-snap: cubic-bezier(0.77, 0, 0.175, 1);
     }
 
     * {
@@ -54,7 +49,7 @@
     .font-swiss { font-family: 'Space Grotesk', sans-serif; }
     .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
 
-    /* Persistent 3D WebGL Background */
+    /* Persistent 3D WebGL Canvas */
     #webgl-canvas {
       position: fixed;
       inset: 0;
@@ -65,17 +60,17 @@
       transition: opacity 0.8s var(--ease-kinetic);
     }
 
-    /* Subtle editorial film grain overlay */
+    /* Subtle editorial grain */
     .grain-overlay {
       position: fixed;
       inset: 0;
       z-index: 3;
       pointer-events: none;
-      opacity: 0.035;
+      opacity: 0.03;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* Slide Viewport & 3D Transitions */
+    /* Slide Viewport & Transitions */
     #deck {
       position: relative;
       width: 100vw;
@@ -92,7 +87,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: clamp(2.5rem, 5vw, 5.5rem) clamp(1.5rem, 6vw, 6.5rem);
+      padding: clamp(3.4rem, 5.5vh, 5rem) clamp(1.5rem, 5vw, 5.5rem);
       z-index: 1;
       opacity: 0;
       visibility: hidden;
@@ -100,10 +95,10 @@
       transform-origin: center center;
       will-change: transform, opacity, clip-path;
       transition:
-        transform 0.95s var(--ease-kinetic),
-        opacity 0.65s var(--ease-kinetic),
-        clip-path 0.95s var(--ease-kinetic),
-        visibility 0s linear 0.95s;
+        transform 0.85s var(--ease-kinetic),
+        opacity 0.55s var(--ease-kinetic),
+        clip-path 0.85s var(--ease-kinetic),
+        visibility 0s linear 0.85s;
     }
 
     .slide.theme-dark {
@@ -116,17 +111,16 @@
       color: var(--ink-dark);
     }
 
-    /* Transition States: 3D Push/Pull + Kinetic Curtain Wipe */
     .slide.state-next {
       opacity: 0;
       clip-path: inset(0 0 0 100%);
-      transform: translate3d(8vw, 0, -180px) rotateY(-8deg) scale(0.94);
+      transform: translate3d(6vw, 0, -140px) rotateY(-6deg) scale(0.95);
     }
 
     .slide.state-prev {
       opacity: 0;
       clip-path: inset(0 100% 0 0);
-      transform: translate3d(-8vw, 0, -180px) rotateY(8deg) scale(0.94);
+      transform: translate3d(-6vw, 0, -140px) rotateY(6deg) scale(0.95);
     }
 
     .slide.is-active {
@@ -137,22 +131,21 @@
       clip-path: inset(0 0 0 0);
       transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
       transition:
-        transform 0.95s var(--ease-kinetic),
-        opacity 0.55s var(--ease-kinetic),
-        clip-path 0.95s var(--ease-kinetic),
+        transform 0.85s var(--ease-kinetic),
+        opacity 0.5s var(--ease-kinetic),
+        clip-path 0.85s var(--ease-kinetic),
         visibility 0s linear 0s;
     }
 
-    /* Ensure slide content sits above WebGL */
     .slide-inner {
       position: relative;
       z-index: 12;
       width: 100%;
-      max-width: 1400px;
+      max-width: 1360px;
       margin: 0 auto;
     }
 
-    /* Kinetic Masked Text Reveal */
+    /* Masked Text Stagger */
     .reveal-mask {
       overflow: hidden;
       display: block;
@@ -160,9 +153,9 @@
 
     .reveal-line {
       display: block;
-      transform: translateY(115%);
+      transform: translateY(110%);
       opacity: 0;
-      transition: transform 0.9s var(--ease-kinetic), opacity 0.6s ease;
+      transition: transform 0.8s var(--ease-kinetic), opacity 0.5s ease;
     }
 
     .slide.is-active .reveal-line {
@@ -170,39 +163,33 @@
       opacity: 1;
     }
 
-    .delay-1 { transition-delay: 0.08s !important; }
-    .delay-2 { transition-delay: 0.16s !important; }
-    .delay-3 { transition-delay: 0.24s !important; }
-    .delay-4 { transition-delay: 0.34s !important; }
-    .delay-5 { transition-delay: 0.44s !important; }
-    .delay-6 { transition-delay: 0.54s !important; }
+    .delay-1 { transition-delay: 0.06s !important; }
+    .delay-2 { transition-delay: 0.14s !important; }
+    .delay-3 { transition-delay: 0.22s !important; }
+    .delay-4 { transition-delay: 0.30s !important; }
+    .delay-5 { transition-delay: 0.38s !important; }
+    .delay-6 { transition-delay: 0.46s !important; }
 
-    /* Antigravity Floating Keyframes */
+    /* Antigravity Floating */
     @keyframes antigravityFloat {
       0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-9px); }
+      50% { transform: translateY(-7px); }
     }
 
-    .float-slow {
-      animation: antigravityFloat 6.5s ease-in-out infinite;
-    }
+    .float-slow { animation: antigravityFloat 6s ease-in-out infinite; }
+    .float-mid { animation: antigravityFloat 4.8s ease-in-out infinite -1.6s; }
 
-    .float-mid {
-      animation: antigravityFloat 5s ease-in-out infinite;
-      animation-delay: -1.8s;
-    }
-
-    /* Interactive 3D Tilt Container */
+    /* 3D Tilt Target */
     .tilt-target {
       transform-style: preserve-3d;
       transition: transform 0.2s ease-out;
       will-change: transform;
     }
 
-    /* Political Spectrum Needle Animation (Slide 2) */
+    /* Spectrum Marker */
     .spectrum-marker {
       left: 50%;
-      transition: left 1.2s var(--ease-kinetic) 0.35s, transform 1.2s var(--ease-kinetic) 0.35s;
+      transition: left 1.1s var(--ease-kinetic) 0.3s;
     }
     .slide.is-active .spectrum-marker {
       left: 82%;
@@ -224,38 +211,61 @@
       aspect-ratio: 1 / 1;
       border-radius: 1px;
       background: rgba(244, 242, 236, 0.14);
-      transition: transform 0.4s var(--ease-kinetic), background 0.4s ease;
     }
     .seat-dot.mcg-seat {
       background: var(--crimson);
-      box-shadow: 0 0 12px rgba(217, 35, 46, 0.85);
+      box-shadow: 0 0 10px rgba(217, 35, 46, 0.85);
       animation: seatPulse 2.2s ease-in-out infinite;
     }
     .seat-dot.mcg-seat-gold {
       background: var(--gold);
-      box-shadow: 0 0 12px rgba(229, 169, 16, 0.85);
+      box-shadow: 0 0 10px rgba(224, 159, 31, 0.85);
       animation: seatPulse 2.2s ease-in-out infinite 0.5s;
     }
     @keyframes seatPulse {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.8; }
+      50% { transform: scale(1.4); opacity: 0.8; }
     }
 
-    /* Slide 6: Split-Screen Focus Dimming */
+    /* Slide 6: Split-Screen Focus */
     .split-col {
-      transition: opacity 0.45s var(--ease-kinetic), transform 0.55s var(--ease-kinetic);
+      min-width: 0;
+      transition: opacity 0.4s var(--ease-kinetic);
     }
     .split-wrapper:hover .split-col:not(:hover) {
-      opacity: 0.28;
+      opacity: 0.35;
     }
 
-    /* HUD & Progress Bar */
+    /* CSS Theater Mode Fallback (hides top/bottom HUD chrome cleanly) */
+    body.theater-mode #hud-top-left,
+    body.theater-mode #hud-top-right,
+    body.theater-mode #hud-bottom-left,
+    body.theater-mode #hud-dots {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    body.theater-mode #hud-controls {
+      opacity: 0.25;
+      transition: opacity 0.3s ease;
+    }
+    body.theater-mode #hud-controls:hover {
+      opacity: 1;
+    }
+    body.theater-mode .slide {
+      padding: clamp(2rem, 4vh, 3.5rem) clamp(1.5rem, 4.5vw, 5rem);
+    }
+    body.theater-mode .slide[data-index="5"] {
+      padding: 0 !important;
+    }
+
+    /* HUD Layer */
     .hud-layer {
       position: fixed;
       inset: 0;
       z-index: 40;
       pointer-events: none;
-      transition: color 0.5s ease;
+      transition: color 0.45s ease;
     }
     .hud-layer.hud-light { color: var(--ink-dark); }
     .hud-layer.hud-dark { color: var(--ink-light); }
@@ -263,31 +273,30 @@
     .hud-btn {
       pointer-events: auto;
       cursor: pointer;
-      transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
     .hud-btn:active { transform: scale(0.95); }
 
-    /* Progress Hairline */
     #progress-bar {
-      transition: width 0.7s var(--ease-kinetic);
+      transition: width 0.65s var(--ease-kinetic);
     }
 
     /* Speaker Notes Drawer */
     #notes-drawer {
       position: fixed;
       right: 1.5rem;
-      bottom: 4.5rem;
-      width: min(460px, calc(100vw - 3rem));
-      max-height: 48vh;
+      bottom: 4.2rem;
+      width: min(450px, calc(100vw - 3rem));
+      max-height: 46vh;
       z-index: 50;
-      background: rgba(13, 13, 12, 0.94);
+      background: rgba(18, 18, 17, 0.95);
       color: #F4F2EC;
       border: 1px solid rgba(244, 242, 236, 0.2);
       backdrop-filter: blur(14px);
-      transform: translateY(24px) scale(0.97);
+      transform: translateY(20px) scale(0.97);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.35s var(--ease-kinetic), opacity 0.3s ease;
+      transition: transform 0.3s var(--ease-kinetic), opacity 0.25s ease;
     }
     #notes-drawer.is-open {
       transform: translateY(0) scale(1);
@@ -295,20 +304,13 @@
       pointer-events: auto;
     }
 
-    /* Custom Scrollbar for Notes */
     #notes-body::-webkit-scrollbar { width: 4px; }
-    #notes-body::-webkit-scrollbar-thumb { background: rgba(244,242,236,0.25); }
+    #notes-body::-webkit-scrollbar-thumb { background: rgba(244, 242, 236, 0.25); }
 
-    /* Tab Button Active State on Slide 4 */
     .web-tab.active-tab {
       background-color: var(--crimson);
       color: #F4F2EC;
       border-color: var(--crimson);
-    }
-
-    /* Portrait Toggle Active State on Slide 3 */
-    .person-panel {
-      transition: opacity 0.45s var(--ease-kinetic), transform 0.45s var(--ease-kinetic);
     }
   </style>
 </head>
@@ -327,94 +329,104 @@
     <div id="progress-bar" class="fixed top-0 left-0 h-[2px] bg-[#D9232E]" style="width: 14.28%;"></div>
 
     <!-- Top Left Metadata -->
-    <div class="fixed top-5 left-6 sm:left-10 flex items-center gap-3 font-mono-tech text-[11px] tracking-[0.2em] uppercase">
+    <div id="hud-top-left" class="fixed top-4 left-5 sm:left-8 flex items-center gap-2.5 font-mono-tech text-[11px] tracking-[0.2em] uppercase transition-opacity duration-300">
       <span class="inline-block w-2 h-2 bg-[#D9232E]"></span>
       <span>MCG // GENÈVE</span>
       <span class="hidden sm:inline opacity-40">·</span>
-      <span id="hud-section" class="hidden sm:inline opacity-60">INTRO</span>
+      <span id="hud-section" class="hidden sm:inline opacity-65">COVER</span>
     </div>
 
     <!-- Top Right Slide Index -->
-    <div class="fixed top-5 right-6 sm:right-10 flex items-center gap-4 font-mono-tech text-[11px] tracking-[0.18em]">
+    <div id="hud-top-right" class="fixed top-4 right-5 sm:right-8 flex items-center gap-3 font-mono-tech text-[11px] tracking-[0.18em] transition-opacity duration-300">
       <span id="slide-counter" class="font-bold">01 / 07</span>
     </div>
 
-    <!-- Bottom Left Hint -->
-    <div class="fixed bottom-5 left-6 sm:left-10 hidden md:flex items-center gap-4 font-mono-tech text-[10px] tracking-[0.16em] uppercase opacity-45">
-      <span>← / → NAVIGIEREN</span>
+    <!-- Bottom Left Keyboard Hint -->
+    <div id="hud-bottom-left" class="fixed bottom-4 left-5 sm:left-8 hidden lg:flex items-center gap-3 font-mono-tech text-[10px] tracking-[0.15em] uppercase opacity-45 transition-opacity duration-300">
+      <span>← / → / SPACE</span>
       <span>·</span>
       <span>[N] NOTIZEN</span>
       <span>·</span>
-      <span>[F] VOLLBILD</span>
+      <span>[F] THEATER / VOLLBILD</span>
+    </div>
+
+    <!-- Bottom Center Progress Dots -->
+    <div id="hud-dots" class="fixed bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 pointer-events-auto transition-opacity duration-300">
+      <button class="progress-dot w-2.5 h-2.5 rounded-full bg-[#D9232E] transition-all cursor-pointer" data-slide="0" aria-label="Folie 1"></button>
+      <button class="progress-dot w-2 h-2 rounded-full bg-current opacity-30 hover:opacity-75 transition-all cursor-pointer" data-slide="1" aria-label="Folie 2"></button>
+      <button class="progress-dot w-2 h-2 rounded-full bg-current opacity-30 hover:opacity-75 transition-all cursor-pointer" data-slide="2" aria-label="Folie 3"></button>
+      <button class="progress-dot w-2 h-2 rounded-full bg-current opacity-30 hover:opacity-75 transition-all cursor-pointer" data-slide="3" aria-label="Folie 4"></button>
+      <button class="progress-dot w-2 h-2 rounded-full bg-current opacity-30 hover:opacity-75 transition-all cursor-pointer" data-slide="4" aria-label="Folie 5"></button>
+      <button class="progress-dot w-2 h-2 rounded-full bg-current opacity-30 hover:opacity-75 transition-all cursor-pointer" data-slide="5" aria-label="Folie 6"></button>
+      <button class="progress-dot w-2 h-2 rounded-full bg-current opacity-30 hover:opacity-75 transition-all cursor-pointer" data-slide="6" aria-label="Folie 7"></button>
     </div>
 
     <!-- Bottom Right Controls -->
-    <div class="fixed bottom-4 right-6 sm:right-10 flex items-center gap-1.5">
-      <button id="btn-notes" class="hud-btn font-mono-tech text-[11px] uppercase tracking-wider px-3 py-2 border border-current/25 hover:border-[#D9232E] hover:bg-[#D9232E] hover:text-[#F4F2EC]" title="Sprechernotizen (N)">
+    <div id="hud-controls" class="fixed bottom-3.5 right-5 sm:right-8 flex items-center gap-1.5">
+      <button id="btn-notes" class="hud-btn font-mono-tech text-[10px] sm:text-[11px] uppercase tracking-wider px-2.5 py-1.5 border border-current/25 hover:border-[#D9232E] hover:bg-[#D9232E] hover:text-[#F4F2EC]" title="Sprechernotizen (N)">
         Notizen [N]
       </button>
-      <button id="btn-fullscreen" class="hud-btn font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-2 border border-current/25 hover:border-current" title="Vollbild (F)">
+      <button id="btn-fullscreen" class="hud-btn font-mono-tech text-[11px] uppercase tracking-wider px-2.5 py-1.5 border border-current/25 hover:border-current" title="Theater / Vollbild (F)">
         ⛶
       </button>
-      <button id="btn-prev" class="hud-btn font-mono-tech text-xs px-3 py-2 border border-current/25 hover:border-current" aria-label="Vorherige Folie">
+      <button id="btn-prev" class="hud-btn font-mono-tech text-xs px-2.5 py-1.5 border border-current/25 hover:border-current" aria-label="Vorherige Folie">
         ←
       </button>
-      <button id="btn-next" class="hud-btn font-mono-tech text-xs px-3 py-2 bg-[#D9232E] text-[#F4F2EC] border border-[#D9232E] hover:brightness-110" aria-label="Nächste Folie">
+      <button id="btn-next" class="hud-btn font-mono-tech text-xs px-2.5 py-1.5 bg-[#D9232E] text-[#F4F2EC] border border-[#D9232E] hover:brightness-110" aria-label="Nächste Folie">
         →
       </button>
     </div>
   </div>
 
   <!-- Collapsible Speaker Notes Drawer -->
-  <aside id="notes-drawer" class="p-5 shadow-2xl">
+  <aside id="notes-drawer" class="p-5 shadow-2xl rounded">
     <div class="flex items-center justify-between border-b border-white/15 pb-2.5 mb-3">
       <div class="flex items-center gap-2">
-        <span class="w-1.5 h-1.5 bg-[#E5A910]"></span>
-        <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#E5A910]">Sprechernotizen</span>
+        <span class="w-1.5 h-1.5 bg-[#E09F1F]"></span>
+        <span class="font-mono-tech text-[11px] tracking-[0.18em] uppercase text-[#E09F1F]">Sprechernotizen</span>
       </div>
       <button id="btn-close-notes" class="font-mono-tech text-xs opacity-60 hover:opacity-100 cursor-pointer px-1">ESC ✕</button>
     </div>
-    <div id="notes-body" class="text-sm leading-relaxed text-[#F4F2EC]/85 space-y-2.5 max-h-[34vh] overflow-y-auto pr-2"></div>
+    <div id="notes-body" class="text-sm leading-relaxed text-[#F4F2EC]/85 space-y-2.5 max-h-[32vh] overflow-y-auto pr-2"></div>
   </aside>
 
   <!-- Main Presentation Deck -->
   <main id="deck">
 
     <!-- ===================================================================== -->
-    <!-- SLIDE 01: COVER / HERO (DARK MODE)                                    -->
+    <!-- SLIDE 01: COVER / HERO (DARK INK EDITORIAL POSTER)                    -->
     <!-- ===================================================================== -->
     <section class="slide theme-dark is-active" data-index="0" data-theme="dark" data-section="COVER">
-      <!-- Massive background watermark -->
-      <div class="pointer-events-none select-none absolute right-[-3vw] bottom-[-6vh] font-display font-extrabold text-[34vw] leading-none text-white/[0.03] tracking-tighter">
+      <div class="pointer-events-none select-none absolute right-[-2vw] bottom-[-4vh] font-display font-extrabold text-[30vw] leading-none text-white/[0.03] tracking-tighter">
         MCG
       </div>
 
       <div class="slide-inner">
         <div class="max-w-5xl">
-          <div class="reveal-mask mb-6">
-            <p class="reveal-line delay-1 font-mono-tech text-xs sm:text-sm tracking-[0.26em] uppercase text-[#E5A910]">
-              PARTEIENPORTRÄT // SCHWEIZ // VIERERGRUPPE
+          <div class="reveal-mask mb-4">
+            <p class="reveal-line delay-1 font-mono-tech text-xs sm:text-sm tracking-[0.24em] uppercase text-[#E09F1F]">
+              PARTEIENPORTRÄT · VIERERGRUPPE SCHWEIZ
             </p>
           </div>
 
-          <h1 class="font-display font-extrabold uppercase tracking-tight leading-[0.88] text-[clamp(2.9rem,8.4vw,7.4rem)]">
+          <h1 class="font-display font-extrabold uppercase tracking-tight leading-[0.88] text-[clamp(2.6rem,7.8vw,6.8rem)]">
             <span class="reveal-mask"><span class="reveal-line delay-2">MOUVEMENT</span></span>
             <span class="reveal-mask"><span class="reveal-line delay-3 text-[#D9232E]">CITOYEN</span></span>
             <span class="reveal-mask"><span class="reveal-line delay-4">GENEVOIS</span></span>
           </h1>
 
-          <div class="mt-8 sm:mt-12 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <div class="reveal-mask max-w-xl">
-              <p class="reveal-line delay-5 font-swiss text-lg sm:text-2xl font-normal text-[#F4F2EC]/90 leading-snug">
-                «Les Genevois d'abord» — Genfs lauteste Protestpartei.
+          <div class="mt-7 sm:mt-10 pt-5 border-t border-white/15 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+            <div class="reveal-mask max-w-2xl">
+              <p class="reveal-line delay-5 font-swiss text-base sm:text-xl text-[#F4F2EC]/90 leading-snug">
+                «Les Genevois d'abord» • Est. 2005 • Kanton Genf — Genfs lauteste Protest- und Regionalpartei zwischen kantonalem Populismus und Bundespolitik in Bern.
               </p>
             </div>
 
-            <!-- Floating Antigravity Badge -->
-            <div class="tilt-target float-slow inline-flex items-center gap-4 border border-white/20 bg-black/50 backdrop-blur-sm px-5 py-3 self-start sm:self-auto">
-              <div class="w-8 h-8 flex">
+            <!-- Floating Antigravity Geneva Heraldic Badge -->
+            <div class="tilt-target float-slow inline-flex items-center gap-3.5 border border-white/20 bg-black/55 backdrop-blur-sm px-4 py-2.5 rounded shrink-0 self-start sm:self-auto">
+              <div class="w-7 h-7 flex rounded-xs overflow-hidden">
                 <div class="w-1/2 h-full bg-[#D9232E]"></div>
-                <div class="w-1/2 h-full bg-[#E5A910]"></div>
+                <div class="w-1/2 h-full bg-[#E09F1F]"></div>
               </div>
               <div class="font-mono-tech text-[11px] leading-tight tracking-wider uppercase">
                 <div class="text-white font-bold">KANTON GENF</div>
@@ -427,190 +439,194 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SLIDE 02: 01 // DAS WICHTIGSTE IN KÜRZE (LIGHT EDITORIAL)             -->
+    <!-- SLIDE 02: 01 // DAS WICHTIGSTE IN KÜRZE                               -->
     <!-- ===================================================================== -->
     <section class="slide theme-light state-next" data-index="1" data-theme="light" data-section="01 // STECKBRIEF">
       <div class="slide-inner">
-        <!-- Top Editorial Header -->
-        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-black/15 pb-4 mb-8 sm:mb-12">
-          <span class="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#D9232E] font-bold">01 // DAS WICHTIGSTE IN KÜRZE</span>
-          <div class="flex items-center gap-3">
-            <!-- Minimal Geometric MCG Heraldic Emblem -->
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-label="MCG Wappen-Emblem">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-black/15 pb-3.5 mb-6 sm:mb-8">
+          <span class="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#D9232E] font-bold">01 // DAS WICHTIGSTE IN KÜRZE</span>
+          <div class="flex items-center gap-2.5">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-label="MCG Wappen">
               <rect x="0" y="0" width="14" height="28" fill="#D9232E"/>
-              <rect x="14" y="0" width="14" height="28" fill="#E5A910"/>
-              <rect x="0.5" y="0.5" width="27" height="27" stroke="#0D0D0C" stroke-opacity="0.25"/>
+              <rect x="14" y="0" width="14" height="28" fill="#E09F1F"/>
+              <rect x="0.5" y="0.5" width="27" height="27" stroke="#121211" stroke-opacity="0.3"/>
             </svg>
-            <span class="font-mono-tech text-xs tracking-[0.16em] uppercase text-black/60">MOUVEMENT CITOYEN GENEVOIS</span>
+            <span class="font-mono-tech text-xs tracking-[0.15em] uppercase text-black/65 font-semibold">MOUVEMENT CITOYEN GENEVOIS (MCG)</span>
           </div>
         </div>
 
-        <!-- Huge Split Typography -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-end mb-10 sm:mb-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end mb-6 sm:mb-8">
           <div class="md:col-span-7">
             <div class="reveal-mask">
-              <h2 class="reveal-line delay-1 font-display font-extrabold text-[clamp(3.2rem,8vw,6.8rem)] leading-[0.88] tracking-tight uppercase">
-                EST. 2005
+              <h2 class="reveal-line delay-1 font-display font-extrabold text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-tight uppercase">
+                GEGRÜNDET 2005
               </h2>
             </div>
           </div>
           <div class="md:col-span-5 md:text-right">
             <div class="reveal-mask">
-              <div class="reveal-line delay-2 font-display font-extrabold text-[clamp(2.4rem,5.8vw,4.8rem)] leading-[0.9] tracking-tight text-[#D9232E] uppercase">
-                GENF
+              <div class="reveal-line delay-2 font-display font-extrabold text-[clamp(1.8rem,4.2vw,3.4rem)] leading-[0.95] tracking-tight text-[#D9232E] uppercase">
+                KANTON GENF
               </div>
             </div>
-            <div class="reveal-mask mt-2">
-              <p class="reveal-line delay-3 font-mono-tech text-xs tracking-widest uppercase text-black/55">
-                Reine Regionalpartei · Gründung durch Ex-SVP/LPS/Vigilance
+            <div class="reveal-mask mt-1">
+              <p class="reveal-line delay-3 font-mono-tech text-[11px] tracking-widest uppercase text-black/55">
+                Entstanden aus Ex-SVP, Liberalen (LPS) &amp; Vigilance
               </p>
             </div>
           </div>
         </div>
 
-        <!-- Animated Political Spectrum Axis -->
-        <div class="py-7 border-y border-black/15 mb-8">
-          <div class="flex justify-between font-mono-tech text-[11px] sm:text-xs tracking-[0.18em] uppercase font-bold mb-5">
+        <!-- Political Spectrum Bar -->
+        <div class="py-5 border-y border-black/15 mb-6 sm:mb-8">
+          <div class="flex justify-between font-mono-tech text-[11px] tracking-[0.16em] uppercase font-bold mb-4">
             <span class="text-black/40">LINKS</span>
             <span class="text-black/40">MITTE</span>
-            <span class="text-[#D9232E]">RECHTS / POPULISTISCH</span>
+            <span class="text-[#D9232E]">RECHTS / POPULISTISCH &amp; NATIONALKONSERVATIV</span>
           </div>
 
           <div class="relative h-[2px] w-full bg-black/20 my-2">
-            <!-- Center tick -->
             <div class="absolute left-1/2 -top-2 w-[1px] h-4 bg-black/30"></div>
-            <!-- Animated Marker -->
-            <div class="spectrum-marker absolute -top-3.5 -translate-x-1/2 flex flex-col items-center">
-              <div class="w-7 h-7 bg-[#D9232E] border-2 border-[#F4F2EC] shadow-[0_0_24px_rgba(217,35,46,0.55)] flex items-center justify-center">
-                <div class="w-2 h-2 bg-[#E5A910]"></div>
+            <div class="spectrum-marker absolute -top-3 -translate-x-1/2 flex flex-col items-center">
+              <div class="w-6 h-6 bg-[#D9232E] border-2 border-[#F4F2EC] shadow-md flex items-center justify-center">
+                <div class="w-1.5 h-1.5 bg-[#E09F1F]"></div>
               </div>
-              <span class="mt-2 font-mono-tech text-[10px] tracking-[0.15em] uppercase bg-[#0D0D0C] text-[#F4F2EC] px-2 py-0.5 whitespace-nowrap">
+              <span class="mt-1.5 font-mono-tech text-[10px] tracking-[0.14em] uppercase bg-[#121211] text-[#F4F2EC] px-2 py-0.5 rounded-xs whitespace-nowrap">
                 MCG · RECHTSPOPULISTISCH &amp; REGIONALISTISCH
               </span>
             </div>
           </div>
 
-          <div class="reveal-mask mt-12">
-            <p class="reveal-line delay-4 font-swiss text-base sm:text-xl text-black/85 max-w-4xl leading-snug">
-              Gesellschaftlich klar <strong class="font-bold text-[#D9232E]">rechts-konservativ</strong> — sozialpolitisch aber <strong class="font-bold">protektionistisch</strong> (pro Mindestlohn &amp; Service Public für Einheimische).
+          <div class="reveal-mask mt-10">
+            <p class="reveal-line delay-4 font-swiss text-sm sm:text-lg text-black/85 leading-snug">
+              Gesellschaftlich und migrationspolitisch klar <strong class="text-[#D9232E]">rechts-konservativ</strong> — sozialpolitisch aber <strong class="font-bold">protektionistisch</strong> (pro Mindestlohn &amp; Sozialwerke für Einheimische).
             </p>
           </div>
         </div>
 
-        <!-- 3 Minimal Typographic Tags (No Bulky Boxes) -->
-        <div class="reveal-mask">
-          <div class="reveal-line delay-5 flex flex-wrap items-center gap-x-8 gap-y-3 font-swiss text-lg sm:text-2xl font-bold tracking-tight">
-            <span class="flex items-center gap-2.5"><span class="w-2 h-2 bg-[#D9232E]"></span>Anti-Grenzgänger</span>
-            <span class="text-black/25">·</span>
-            <span class="flex items-center gap-2.5"><span class="w-2 h-2 bg-[#E5A910]"></span>Anti-Establishment</span>
-            <span class="text-black/25">·</span>
-            <span class="flex items-center gap-2.5"><span class="w-2 h-2 bg-[#0D0D0C]"></span>Kaufkraft &amp; Wohnen</span>
+        <!-- 3 Concise Pillar Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="tilt-target border border-black/15 bg-white/70 p-4 sm:p-5 rounded">
+            <div class="font-mono-tech text-[11px] font-bold text-[#D9232E] uppercase tracking-wider mb-1">01 // ANTI-GRENZGÄNGER</div>
+            <p class="font-swiss text-sm sm:text-base text-black/85 leading-snug">
+              Kampf gegen über 100'000 französische Grenzgänger (Vorwurf: Lohndruck &amp; Stau).
+            </p>
+          </div>
+          <div class="tilt-target border border-black/15 bg-white/70 p-4 sm:p-5 rounded">
+            <div class="font-mono-tech text-[11px] font-bold text-[#E09F1F] uppercase tracking-wider mb-1">02 // ANTI-ESTABLISHMENT</div>
+            <p class="font-swiss text-sm sm:text-base text-black/85 leading-snug">
+              Frontalangriff auf die traditionellen Genfer Parteien («Classe politique») &amp; EU-Freizügigkeit.
+            </p>
+          </div>
+          <div class="tilt-target border border-black/15 bg-white/70 p-4 sm:p-5 rounded">
+            <div class="font-mono-tech text-[11px] font-bold text-[#121211] uppercase tracking-wider mb-1">03 // KAUFKRAFT &amp; WOHNEN</div>
+            <p class="font-swiss text-sm sm:text-base text-black/85 leading-snug">
+              Fordert Inländervorrang auf dem Arbeitsmarkt, bezahlbare Mieten &amp; tiefere Prämien.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SLIDE 03: 02 // KURZPORTRÄT: ERIC STAUFFER (DARK MODE, HIGH DRAMA)    -->
+    <!-- SLIDE 03: 02 // KURZPORTRÄT EINES POLITIKERS                          -->
     <!-- ===================================================================== -->
     <section class="slide theme-dark state-next" data-index="2" data-theme="dark" data-section="02 // KURZPORTRÄT">
       <div class="slide-inner">
-        <!-- Header Bar + Interactive Contrast Switch -->
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-4 mb-8">
-          <span class="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#E5A910]">02 // KURZPORTRÄT EINES POLITIKERS</span>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3.5 mb-6 sm:mb-8">
+          <span class="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#E09F1F]">02 // KURZPORTRÄT EINES POLITIKERS</span>
           <div class="flex items-center gap-2 font-mono-tech text-[11px] uppercase">
-            <button id="toggle-stauffer" class="cursor-pointer px-3 py-1.5 bg-[#D9232E] text-white border border-[#D9232E] transition">
-              Fokus: Eric Stauffer
+            <button id="toggle-stauffer" class="cursor-pointer px-3 py-1.5 rounded-xs bg-[#D9232E] text-white border border-[#D9232E] transition">
+              Eric Stauffer (*1964)
             </button>
-            <button id="toggle-poggia" class="cursor-pointer px-3 py-1.5 bg-transparent text-white/65 border border-white/20 hover:border-white/60 transition">
-              Kontrast heute: Mauro Poggia →
+            <button id="toggle-poggia" class="cursor-pointer px-3 py-1.5 rounded-xs bg-transparent text-white/70 border border-white/25 hover:border-white/70 transition">
+              Kontrast: Mauro Poggia (*1959)
             </button>
           </div>
         </div>
 
-        <!-- Main Split Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <!-- Left: Giant Typographic Portrait -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
           <div class="lg:col-span-7">
+            <!-- Panel 1: Eric Stauffer -->
             <div id="panel-stauffer" class="person-panel">
               <div class="reveal-mask">
-                <p class="reveal-line delay-1 font-mono-tech text-xs tracking-[0.2em] uppercase text-white/55 mb-2">
-                  *1964 · MITGRÜNDER (2005) · LANGJÄHRIGER PRÄSIDENT
+                <p class="reveal-line delay-1 font-mono-tech text-xs tracking-[0.18em] uppercase text-white/55 mb-1.5">
+                  *1964 · MITGRÜNDER (2005) · EX-PRÄSIDENT &amp; EX-NATIONALRAT
                 </p>
               </div>
-              <h2 class="font-display font-extrabold uppercase leading-[0.88] tracking-tight text-[clamp(3rem,7.2vw,6.2rem)] mb-8">
+              <h2 class="font-display font-extrabold uppercase leading-[0.88] tracking-tight text-[clamp(2.6rem,6.5vw,5.4rem)] mb-6">
                 <span class="reveal-mask"><span class="reveal-line delay-2">ERIC</span></span>
                 <span class="reveal-mask"><span class="reveal-line delay-3 text-[#D9232E]">STAUFFER</span></span>
               </h2>
 
-              <!-- 3 Razor-Sharp Editorial Lines -->
-              <div class="space-y-5 border-l-2 border-[#D9232E] pl-5 sm:pl-7">
+              <div class="space-y-4 border-l-2 border-[#D9232E] pl-5">
                 <div class="reveal-mask">
                   <div class="reveal-line delay-4">
-                    <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#E5A910]">01 // Konfrontation als Strategie</div>
-                    <p class="font-swiss text-base sm:text-xl text-white/90 mt-0.5">Schock-Plakate, Lautstärke &amp; bewusste Provokation gegen das Genfer Establishment.</p>
+                    <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#E09F1F]">01 // Aggressiver Konfrontationsstil</div>
+                    <p class="font-swiss text-sm sm:text-lg text-white/90 mt-0.5">Nutze gezielte Provokation, Schock-Plakate und Lautstärke als politisches Werkzeug gegen das Establishment.</p>
                   </div>
                 </div>
                 <div class="reveal-mask">
                   <div class="reveal-line delay-5">
-                    <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#E5A910]">02 // Berüchtigte Wutausbrüche</div>
-                    <p class="font-swiss text-base sm:text-xl text-white/90 mt-0.5">Live-Eklat im Westschweizer TV (RTS): schüttete einem politischen Gegner ein Glas Wasser ins Gesicht.</p>
+                    <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#E09F1F]">02 // Wutausbrüche &amp; RTS-TV-Eklat</div>
+                    <p class="font-swiss text-sm sm:text-lg text-white/90 mt-0.5">Berüchtigt für heftige Ausraster — schüttete einem Gegner live im Westschweizer Fernsehen (RTS) ein Glas Wasser ins Gesicht.</p>
                   </div>
                 </div>
                 <div class="reveal-mask">
                   <div class="reveal-line delay-6">
-                    <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#E5A910]">03 // Machtkampf &amp; Bruch (2017/18)</div>
-                    <p class="font-swiss text-base sm:text-xl text-white/90 mt-0.5">Austritt nach internem Streit — sein aggressiver Krawall-Stil prägt das Image des MCG bis heute.</p>
+                    <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#E09F1F]">03 // Machtkampf &amp; Austritt (2017/18)</div>
+                    <p class="font-swiss text-sm sm:text-lg text-white/90 mt-0.5">Verliess das MCG nach internem Streit — sein Krawall-Stil prägt das öffentliche Bild der Partei aber bis heute.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Alternate View when Poggia button clicked -->
+            <!-- Panel 2: Mauro Poggia -->
             <div id="panel-poggia" class="person-panel hidden">
-              <p class="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#E5A910] mb-2">
-                *1959 · STÄNDERAT (SEIT 2023) · EX-STAATSRAT
+              <p class="font-mono-tech text-xs tracking-[0.18em] uppercase text-[#E09F1F] mb-1.5">
+                *1959 · STÄNDERAT (SEIT 2023) · EX-STAATSRAT GENF
               </p>
-              <h2 class="font-display font-extrabold uppercase leading-[0.88] tracking-tight text-[clamp(3rem,7.2vw,6.2rem)] mb-8">
+              <h2 class="font-display font-extrabold uppercase leading-[0.88] tracking-tight text-[clamp(2.6rem,6.5vw,5.4rem)] mb-6">
                 <span class="block">MAURO</span>
-                <span class="block text-[#E5A910]">POGGIA</span>
+                <span class="block text-[#E09F1F]">POGGIA</span>
               </h2>
-              <div class="space-y-5 border-l-2 border-[#E5A910] pl-5 sm:pl-7">
+
+              <div class="space-y-4 border-l-2 border-[#E09F1F] pl-5">
                 <div>
                   <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#D9232E]">01 // Vom Krawall zur Regierung</div>
-                  <p class="font-swiss text-base sm:text-xl text-white/90 mt-0.5">Anwalt &amp; 10 Jahre Genfer Gesundheitsdirektor (2013–2023) — gab dem MCG ein seriöseres Gesicht.</p>
+                  <p class="font-swiss text-sm sm:text-lg text-white/90 mt-0.5">Anwalt und 10 Jahre Genfer Gesundheitsdirektor (2013–2023) — gab dem MCG ein deutlich seriöseres, staatsmännisches Image.</p>
                 </div>
                 <div>
-                  <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#D9232E]">02 // Historischer Durchbruch</div>
-                  <p class="font-swiss text-base sm:text-xl text-white/90 mt-0.5">Gewann im Oktober 2023 erstmals in der Parteigeschichte einen Sitz im Schweizer Ständerat.</p>
+                  <div class="font-mono-tech text-[11px] uppercase tracking-widest text-[#D9232E]">02 // Historischer Erfolg in Bern</div>
+                  <p class="font-swiss text-sm sm:text-lg text-white/90 mt-0.5">Gewann im Oktober 2023 erstmals in der Parteigeschichte einen Sitz im Schweizer Ständerat.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Right: Floating Antigravity Contrast Monogram Strip -->
-          <div class="lg:col-span-5 flex flex-col justify-between gap-6">
-            <div class="tilt-target float-slow border border-white/15 bg-white/[0.03] backdrop-blur-md p-6 sm:p-8">
-              <div class="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-widest text-white/50 mb-6">
+          <!-- Right: Floating Antigravity Contrast Card -->
+          <div class="lg:col-span-5">
+            <div class="tilt-target float-slow border border-white/15 bg-white/[0.04] backdrop-blur-md p-6 rounded">
+              <div class="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-widest text-white/50 mb-5">
                 <span>STIL-WANDEL</span>
                 <span class="text-[#D9232E]">2005 → HEUTE</span>
               </div>
 
-              <div class="flex items-baseline justify-between border-b border-white/10 pb-5 mb-5">
+              <div class="flex items-baseline justify-between border-b border-white/10 pb-4 mb-4">
                 <div>
                   <div class="font-display font-extrabold text-3xl text-[#D9232E]">ES</div>
                   <div class="font-swiss text-sm font-bold mt-1">Eric Stauffer</div>
-                  <div class="font-mono-tech text-[11px] text-white/55">Krawall · TV-Eklats · Protest</div>
+                  <div class="font-mono-tech text-[11px] text-white/55">Aggression · TV-Eklats</div>
                 </div>
                 <span class="font-mono-tech text-xs text-white/35">VS</span>
                 <div class="text-right">
-                  <div class="font-display font-extrabold text-3xl text-[#E5A910]">MP</div>
+                  <div class="font-display font-extrabold text-3xl text-[#E09F1F]">MP</div>
                   <div class="font-swiss text-sm font-bold mt-1">Mauro Poggia</div>
-                  <div class="font-mono-tech text-[11px] text-white/55">Ständerat · Staatsmann</div>
+                  <div class="font-mono-tech text-[11px] text-white/55">Ständerat · Regierung</div>
                 </div>
               </div>
 
-              <p class="font-mono-tech text-xs leading-relaxed text-white/70">
+              <p class="font-mono-tech text-xs leading-relaxed text-white/75">
                 «Stauffer machte das MCG durch Aggression gross — Poggia machte es in Bern regierungsfähig.»
               </p>
             </div>
@@ -620,84 +636,79 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SLIDE 04: 03 // WEBSITE-CHECK: MCGE.CH (LIGHT EDITORIAL)              -->
+    <!-- SLIDE 04: 03 // AUSWERTUNG DER WEBSITE MCGE.CH                        -->
     <!-- ===================================================================== -->
     <section class="slide theme-light state-next" data-index="3" data-theme="light" data-section="03 // WEBSITE-CHECK">
       <div class="slide-inner">
-        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-black/15 pb-4 mb-8">
-          <span class="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#D9232E] font-bold">03 // AUSWERTUNG DER WEBSITE (ERSETZT SMARTSPIDER)</span>
-          <span class="font-mono-tech text-xs tracking-widest uppercase text-black/50">WWW.MCGE.CH</span>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-black/15 pb-3.5 mb-6 sm:mb-8">
+          <span class="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#D9232E] font-bold">03 // AUSWERTUNG DER WEBSITE (ERSETZT SMARTSPIDER)</span>
+          <span class="font-mono-tech text-xs tracking-widest uppercase text-black/55">WWW.MCGE.CH</span>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <!-- Left: Interactive Floating 3D-Tilting Browser Frame -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+          <!-- Interactive Browser Mockup -->
           <div class="lg:col-span-7">
-            <div class="tilt-target float-mid border border-black/25 bg-[#0D0D0C] text-[#F4F2EC] shadow-[0_28px_60px_-20px_rgba(13,13,12,0.35)]">
-              <!-- Minimal Browser Top Bar -->
-              <div class="flex items-center justify-between px-4 py-3 border-b border-white/15 bg-black/60">
-                <div class="flex items-center gap-2">
+            <div class="tilt-target float-mid border border-black/25 bg-[#121211] text-[#F4F2EC] rounded overflow-hidden shadow-xl">
+              <div class="flex items-center justify-between px-4 py-2.5 border-b border-white/15 bg-black/60">
+                <div class="flex items-center gap-1.5">
                   <span class="w-2.5 h-2.5 rounded-full bg-[#D9232E]"></span>
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#E5A910]"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#E09F1F]"></span>
                   <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
                 </div>
-                <div class="font-mono-tech text-[11px] tracking-wider text-white/60">
-                  https://www.mcge.ch
-                </div>
-                <span class="font-mono-tech text-[10px] uppercase text-[#E5A910]">LIVE-CHECK</span>
+                <div class="font-mono-tech text-[11px] text-white/65">https://www.mcge.ch</div>
+                <span class="font-mono-tech text-[10px] uppercase text-[#E09F1F]">INTERAKTIV</span>
               </div>
 
-              <!-- Mocked Editorial Hero of mcge.ch -->
-              <div class="p-6 sm:p-8">
-                <div class="font-mono-tech text-[10px] tracking-[0.22em] uppercase text-[#E5A910] mb-3">
+              <div class="p-5 sm:p-7">
+                <div class="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-[#E09F1F] mb-2">
                   PRIORITÉ AUX RÉSIDENTS GENEVOIS
                 </div>
-                <h3 id="web-preview-title" class="font-display font-extrabold text-2xl sm:text-4xl leading-[0.95] uppercase tracking-tight mb-4">
+                <h3 id="web-preview-title" class="font-display font-extrabold text-xl sm:text-3xl leading-tight uppercase tracking-tight mb-3">
                   STOPP DEM LOHNDRUCK IN GENF.
                 </h3>
-                <p id="web-preview-desc" class="font-swiss text-sm sm:text-base text-white/75 leading-relaxed mb-6 min-h-[3.2rem]">
-                  Zentrales Versprechen: Inländervorrang bei Genfer Stellenbesetzungen gegenüber über 100'000 französischen Grenzgängern.
+                <p id="web-preview-desc" class="font-swiss text-sm sm:text-base text-white/80 leading-relaxed mb-5 min-h-[3rem]">
+                  Inländervorrang bei Stellenbesetzungen im Kanton Genf gegenüber über 100'000 französischen Grenzgängern.
                 </p>
 
-                <!-- 3 Clickable Focus Tabs -->
                 <div class="flex flex-wrap gap-2 pt-4 border-t border-white/15">
-                  <button class="web-tab active-tab cursor-pointer font-mono-tech text-[11px] uppercase tracking-wider px-3.5 py-2 border border-white/25 transition" data-tab="arbeit">
-                    01 Grenzgänger &amp; Arbeit
+                  <button class="web-tab active-tab cursor-pointer font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-xs border border-white/25 transition" data-tab="arbeit">
+                    Arbeit &amp; Grenzgänger
                   </button>
-                  <button class="web-tab cursor-pointer font-mono-tech text-[11px] uppercase tracking-wider px-3.5 py-2 border border-white/25 text-white/75 hover:text-white transition" data-tab="kassen">
-                    02 Krankenkassen
+                  <button class="web-tab cursor-pointer font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-xs border border-white/25 text-white/75 hover:text-white transition" data-tab="kassen">
+                    Krankenkassen
                   </button>
-                  <button class="web-tab cursor-pointer font-mono-tech text-[11px] uppercase tracking-wider px-3.5 py-2 border border-white/25 text-white/75 hover:text-white transition" data-tab="sicherheit">
-                    03 Sicherheit
+                  <button class="web-tab cursor-pointer font-mono-tech text-[11px] uppercase tracking-wider px-3 py-1.5 rounded-xs border border-white/25 text-white/75 hover:text-white transition" data-tab="sicherheit">
+                    Sicherheit &amp; Verkehr
                   </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Right: Crisp Editorial Evaluation -->
-          <div class="lg:col-span-5 space-y-8">
-            <div class="border-l-2 border-[#D9232E] pl-5">
+          <!-- Evaluation & Personal Impression -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="border-l-2 border-[#D9232E] pl-4">
               <div class="reveal-mask">
-                <span class="reveal-line delay-1 font-mono-tech text-xs tracking-[0.2em] uppercase text-[#D9232E] font-bold">
+                <span class="reveal-line delay-1 font-mono-tech text-xs tracking-[0.18em] uppercase text-[#D9232E] font-bold">
                   IM ZENTRUM DER WEBSITE
                 </span>
               </div>
-              <div class="reveal-mask mt-2">
-                <p class="reveal-line delay-2 font-swiss text-xl sm:text-2xl font-bold leading-snug text-[#0D0D0C]">
-                  Schutz der Genfer Bevölkerung vor Lohndruck, Wohnungsnot &amp; explodierenden Prämien.
+              <div class="reveal-mask mt-1.5">
+                <p class="reveal-line delay-2 font-swiss text-lg sm:text-xl font-bold leading-snug text-[#121211]">
+                  Schutz der Genfer Bevölkerung vor Lohndruck, Wohnungsnot &amp; steigenden Krankenkassenprämien.
                 </p>
               </div>
             </div>
 
-            <div class="border-l-2 border-black/25 pl-5">
+            <div class="border-l-2 border-black/25 pl-4">
               <div class="reveal-mask">
-                <span class="reveal-line delay-3 font-mono-tech text-xs tracking-[0.2em] uppercase text-black/55 font-bold">
+                <span class="reveal-line delay-3 font-mono-tech text-xs tracking-[0.18em] uppercase text-black/60 font-bold">
                   WIRKUNG AUF MICH
                 </span>
               </div>
-              <div class="reveal-mask mt-2">
-                <p class="reveal-line delay-4 font-swiss text-base sm:text-lg leading-relaxed text-black/80">
-                  Extrem <strong>kämpferisch, emotional &amp; direkt</strong> — mobilisiert frustrierte Wählende sofort, vereinfacht komplexe Grenz-Probleme aber stark und wirkt polarisierend.
+              <div class="reveal-mask mt-1.5">
+                <p class="reveal-line delay-4 font-swiss text-sm sm:text-base leading-relaxed text-black/85">
+                  Sehr <strong>kämpferisch, emotional &amp; direkt</strong> — holt frustrierte Wählende sofort ab, vereinfacht komplexe wirtschaftliche Probleme der Grenzregion aber stark und wirkt polarisierend.
                 </p>
               </div>
             </div>
@@ -707,133 +718,134 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SLIDE 05: 04 // AKTUELLE PARTEISTÄRKE IN BERN (DARK MODE + DATA)      -->
+    <!-- SLIDE 05: 04 // AKTUELLE PARTEISTÄRKE BUNDESEBENE                      -->
     <!-- ===================================================================== -->
     <section class="slide theme-dark state-next" data-index="4" data-theme="dark" data-section="04 // PARTEISTÄRKE">
       <div class="slide-inner">
-        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/15 pb-4 mb-8">
-          <span class="font-mono-tech text-xs tracking-[0.22em] uppercase text-[#E5A910]">04 // AKTUELLE PARTEISTÄRKE AUF BUNDESEBENE</span>
-          <span class="font-mono-tech text-xs tracking-widest uppercase text-white/50">BUNDESVERSAMMLUNG BERN · 246 SITZE</span>
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-3.5 mb-6 sm:mb-8">
+          <span class="font-mono-tech text-xs tracking-[0.2em] uppercase text-[#E09F1F]">04 // AKTUELLE PARTEISTÄRKE BUNDESEBENE</span>
+          <span class="font-mono-tech text-xs tracking-widest uppercase text-white/55">BUNDESVERSAMMLUNG BERN · 246 SITZE</span>
         </div>
 
-        <!-- Massive Animated Counter Row -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 border-b border-white/15 pb-8 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 border-b border-white/15 pb-6 mb-6">
           <div>
-            <div class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/50 mb-1">NATIONALRAT</div>
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/50 mb-1">NATIONALRAT</div>
             <div class="flex items-baseline gap-2">
-              <span class="counter-num font-display font-extrabold text-[clamp(3.6rem,7.5vw,6.2rem)] leading-none text-[#D9232E]" data-target="2">0</span>
-              <span class="font-mono-tech text-xl sm:text-2xl text-white/35">/ 200</span>
+              <span class="counter-num font-display font-extrabold text-[clamp(3rem,6.5vw,5.2rem)] leading-none text-[#D9232E]" data-target="2">0</span>
+              <span class="font-mono-tech text-lg sm:text-xl text-white/40">/ 200</span>
             </div>
-            <p class="font-mono-tech text-xs text-white/70 mt-2">Roger Golay &amp; Daniel Sormanni (2023 zurückerobert)</p>
+            <p class="font-mono-tech text-xs text-white/70 mt-1.5">Roger Golay &amp; Daniel Sormanni</p>
           </div>
 
-          <div class="md:border-l md:border-white/15 md:pl-8">
-            <div class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/50 mb-1">STÄNDERAT</div>
+          <div class="md:border-l md:border-white/15 md:pl-6">
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/50 mb-1">STÄNDERAT</div>
             <div class="flex items-baseline gap-2">
-              <span class="counter-num font-display font-extrabold text-[clamp(3.6rem,7.5vw,6.2rem)] leading-none text-[#E5A910]" data-target="1">0</span>
-              <span class="font-mono-tech text-xl sm:text-2xl text-white/35">/ 46</span>
+              <span class="counter-num font-display font-extrabold text-[clamp(3rem,6.5vw,5.2rem)] leading-none text-[#E09F1F]" data-target="1">0</span>
+              <span class="font-mono-tech text-lg sm:text-xl text-white/40">/ 46</span>
             </div>
-            <p class="font-mono-tech text-xs text-white/70 mt-2">Mauro Poggia (historischer Erstgewinn 2023)</p>
+            <p class="font-mono-tech text-xs text-white/70 mt-1.5">Mauro Poggia (historischer Gewinn 2023)</p>
           </div>
 
-          <div class="md:border-l md:border-white/15 md:pl-8">
-            <div class="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-white/50 mb-1">FRAKTIONSANSCHLUSS</div>
-            <div class="font-display font-extrabold text-[clamp(3.2rem,6.5vw,5.4rem)] leading-none text-white">
+          <div class="md:border-l md:border-white/15 md:pl-6">
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.18em] text-white/50 mb-1">FRAKTIONSANSCHLUSS</div>
+            <div class="font-display font-extrabold text-[clamp(2.8rem,5.8vw,4.6rem)] leading-none text-white">
               SVP
             </div>
-            <p class="font-mono-tech text-xs text-white/70 mt-2">Eigene Fraktion erst ab 5 Sitzen möglich</p>
+            <p class="font-mono-tech text-xs text-white/70 mt-1.5">Eigene Fraktion erst ab 5 Sitzen möglich</p>
           </div>
         </div>
 
-        <!-- 246-Dot Parliament Visualization Strip -->
-        <div class="mb-7">
-          <div class="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-widest mb-3">
-            <span class="text-white/60">VEREINIGTE BUNDESVERSAMMLUNG (3 VON 246 SITZEN)</span>
-            <span class="text-[#D9232E] font-bold">1.2 % ANTEIL</span>
+        <!-- Visual Proportional Bar & 246-Dot Grid -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between font-mono-tech text-[11px] uppercase tracking-widest mb-2">
+            <span class="text-white/65">VEREINIGTE BUNDESVERSAMMLUNG (3 VON 246 SITZEN)</span>
+            <span class="text-[#D9232E] font-bold">1.2 % SITZANTEIL</span>
+          </div>
+          <div class="w-full h-2 bg-white/10 rounded-full overflow-hidden mb-3">
+            <div class="h-full bg-gradient-to-r from-[#D9232E] to-[#E09F1F]" style="width: 2.5%;"></div>
           </div>
           <div id="parliament-grid" class="parliament-grid"></div>
         </div>
 
-        <!-- Crisp Conclusion -->
         <div class="reveal-mask">
-          <p class="reveal-line delay-3 font-swiss text-lg sm:text-2xl text-white/90 max-w-4xl leading-snug">
-            <span class="text-[#D9232E] font-bold">Fazit:</span> National ein Zwerg ohne Schweizer Basis — im Genfer Grossen Rat (<span class="font-mono-tech text-[#E5A910]">14/100</span> Sitze) aber ein echter Machtfaktor.
+          <p class="reveal-line delay-3 font-swiss text-base sm:text-xl text-white/90 leading-snug">
+            <span class="text-[#D9232E] font-bold">Schlussfolgerung:</span> Auf Bundesebene eine kleine Regionalpartei ohne nationale Basis — im Genfer Grossen Rat (<span class="font-mono-tech text-[#E09F1F]">14 / 100</span> Sitze) aber ein relevanter Machtfaktor.
           </p>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SLIDE 06: 05 // PRO & CONTRA (SPLIT-SCREEN INTERACTIVE)               -->
+    <!-- SLIDE 06: 05 // PRO- UND CONTRA-ARGUMENTE                             -->
     <!-- ===================================================================== -->
     <section class="slide theme-light state-next !p-0" data-index="5" data-theme="light" data-section="05 // PRO & CONTRA">
-      <div class="split-wrapper grid grid-cols-1 md:grid-cols-2 w-full h-full relative z-12">
+      <div class="split-wrapper grid grid-cols-1 md:grid-cols-2 w-full h-full relative z-12 overflow-hidden">
 
-        <!-- LEFT: PRO (Light Editorial Paper) -->
-        <div class="split-col bg-[#F4F2EC] text-[#0D0D0C] flex flex-col justify-center px-8 sm:px-14 lg:px-20 py-16 border-b md:border-b-0 md:border-r border-black/15">
-          <div class="reveal-mask mb-3">
-            <span class="reveal-line delay-1 font-mono-tech text-xs tracking-[0.24em] uppercase text-emerald-700 font-bold">
-              05 // ARGUMENTE FÜR DAS MCG
+        <!-- LEFT: PRO -->
+        <div class="split-col bg-[#F4F2EC] text-[#121211] flex flex-col justify-center px-6 sm:px-10 lg:px-14 py-12 border-b md:border-b-0 md:border-r border-black/15">
+          <div class="reveal-mask mb-2">
+            <span class="reveal-line delay-1 font-mono-tech text-[11px] tracking-[0.2em] uppercase text-emerald-700 font-bold">
+              05 // ARGUMENTE FÜR DIE PARTEI
             </span>
           </div>
-          <div class="reveal-mask mb-8">
-            <h2 class="reveal-line delay-2 font-display font-extrabold text-[clamp(2.8rem,6vw,5rem)] leading-none uppercase tracking-tight">
+          <div class="reveal-mask mb-5">
+            <h2 class="reveal-line delay-2 font-display font-extrabold text-[clamp(2rem,3.8vw,3.4rem)] leading-none uppercase tracking-tight text-emerald-700">
               PRO
             </h2>
           </div>
 
-          <ul class="space-y-6 font-swiss text-base sm:text-xl leading-snug">
+          <ul class="space-y-4 font-swiss text-sm sm:text-base lg:text-[17px] leading-snug">
             <li class="reveal-mask">
-              <div class="reveal-line delay-3 flex items-start gap-4">
-                <span class="font-mono-tech text-sm font-bold text-emerald-700 mt-1">+01</span>
-                <span><strong>Reale Alltagssorgen:</strong> Spricht Wohnungsnot, Prämien &amp; Lohndruck offen an.</span>
+              <div class="reveal-line delay-3 flex items-start gap-3">
+                <span class="font-mono-tech text-xs font-bold text-emerald-700 mt-1 shrink-0">+01</span>
+                <span><strong>Reale Alltagssorgen:</strong> Spricht Wohnungsnot, Prämien &amp; Lohndruck in Genf direkt an.</span>
               </div>
             </li>
             <li class="reveal-mask">
-              <div class="reveal-line delay-4 flex items-start gap-4">
-                <span class="font-mono-tech text-sm font-bold text-emerald-700 mt-1">+02</span>
+              <div class="reveal-line delay-4 flex items-start gap-3">
+                <span class="font-mono-tech text-xs font-bold text-emerald-700 mt-1 shrink-0">+02</span>
                 <span><strong>Sozialer Schutz:</strong> Verbindet Mindestlohn &amp; Arbeitnehmerschutz mit rechter Kritik.</span>
               </div>
             </li>
             <li class="reveal-mask">
-              <div class="reveal-line delay-5 flex items-start gap-4">
-                <span class="font-mono-tech text-sm font-bold text-emerald-700 mt-1">+03</span>
+              <div class="reveal-line delay-5 flex items-start gap-3">
+                <span class="font-mono-tech text-xs font-bold text-emerald-700 mt-1 shrink-0">+03</span>
                 <span><strong>Politischer Druck:</strong> Zwingt etablierte Genfer Parteien zum Handeln.</span>
               </div>
             </li>
           </ul>
         </div>
 
-        <!-- RIGHT: CONTRA (Deep Matte Dark + Crimson) -->
-        <div class="split-col bg-[#0D0D0C] text-[#F4F2EC] flex flex-col justify-center px-8 sm:px-14 lg:px-20 py-16">
-          <div class="reveal-mask mb-3">
-            <span class="reveal-line delay-1 font-mono-tech text-xs tracking-[0.24em] uppercase text-[#D9232E] font-bold">
-              05 // ARGUMENTE GEGEN DAS MCG
+        <!-- RIGHT: CONTRA -->
+        <div class="split-col bg-[#121211] text-[#F4F2EC] flex flex-col justify-center px-6 sm:px-10 lg:px-14 py-12">
+          <div class="reveal-mask mb-2">
+            <span class="reveal-line delay-1 font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#D9232E] font-bold">
+              05 // ARGUMENTE GEGEN DIE PARTEI
             </span>
           </div>
-          <div class="reveal-mask mb-8">
-            <h2 class="reveal-line delay-2 font-display font-extrabold text-[clamp(2.8rem,6vw,5rem)] leading-none uppercase tracking-tight text-[#D9232E]">
+          <div class="reveal-mask mb-5">
+            <h2 class="reveal-line delay-2 font-display font-extrabold text-[clamp(2rem,3.8vw,3.4rem)] leading-none uppercase tracking-tight text-[#D9232E]">
               CONTRA
             </h2>
           </div>
 
-          <ul class="space-y-6 font-swiss text-base sm:text-xl leading-snug text-white/90">
+          <ul class="space-y-4 font-swiss text-sm sm:text-base lg:text-[17px] leading-snug text-white/90">
             <li class="reveal-mask">
-              <div class="reveal-line delay-3 flex items-start gap-4">
-                <span class="font-mono-tech text-sm font-bold text-[#D9232E] mt-1">−01</span>
-                <span><strong>Sündenbock-Politik:</strong> Stimmung gegen Grenzgänger, obwohl Genfs Spitäler &amp; Wirtschaft sie brauchen.</span>
+              <div class="reveal-line delay-3 flex items-start gap-3">
+                <span class="font-mono-tech text-xs font-bold text-[#D9232E] mt-1 shrink-0">−01</span>
+                <span><strong>Sündenbock-Politik:</strong> Stimmung gegen Grenzgänger, obwohl Genfs Wirtschaft sie braucht.</span>
               </div>
             </li>
             <li class="reveal-mask">
-              <div class="reveal-line delay-4 flex items-start gap-4">
-                <span class="font-mono-tech text-sm font-bold text-[#D9232E] mt-1">−02</span>
-                <span><strong>Kantons-Egoismus:</strong> Keinerlei Konzepte für gesamtschweizerische Fragen.</span>
+              <div class="reveal-line delay-4 flex items-start gap-3">
+                <span class="font-mono-tech text-xs font-bold text-[#D9232E] mt-1 shrink-0">−02</span>
+                <span><strong>Kantons-Egoismus:</strong> Keinerlei Konzepte für gesamtschweizerische Herausforderungen.</span>
               </div>
             </li>
             <li class="reveal-mask">
-              <div class="reveal-line delay-5 flex items-start gap-4">
-                <span class="font-mono-tech text-sm font-bold text-[#D9232E] mt-1">−03</span>
-                <span><strong>Krawallkultur:</strong> Konfrontation &amp; interne Machtkämpfe statt Kompromisse.</span>
+              <div class="reveal-line delay-5 flex items-start gap-3">
+                <span class="font-mono-tech text-xs font-bold text-[#D9232E] mt-1 shrink-0">−03</span>
+                <span><strong>Krawallkultur:</strong> Konfrontation &amp; interne Machtkämpfe erschweren Lösungen.</span>
               </div>
             </li>
           </ul>
@@ -843,51 +855,49 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- SLIDE 07: 06 // BEGRÜNDETE WAHLEMPFEHLUNG (DARK FINALE)               -->
+    <!-- SLIDE 07: 06 // BEGRÜNDETE WAHLEMPFEHLUNG                             -->
     <!-- ===================================================================== -->
     <section class="slide theme-dark state-next" data-index="6" data-theme="dark" data-section="06 // WAHLEMPFEHLUNG">
       <div class="slide-inner">
-        <div class="reveal-mask mb-5">
-          <span class="reveal-line delay-1 font-mono-tech text-xs tracking-[0.24em] uppercase text-[#E5A910]">
+        <div class="reveal-mask mb-3">
+          <span class="reveal-line delay-1 font-mono-tech text-xs tracking-[0.22em] uppercase text-[#E09F1F]">
             06 // BEGRÜNDETE WAHLEMPFEHLUNG
           </span>
         </div>
 
-        <!-- Huge Verdict Headline -->
-        <h2 class="font-display font-extrabold uppercase leading-[0.9] tracking-tight text-[clamp(2.5rem,6.6vw,5.8rem)] mb-10 sm:mb-12 max-w-5xl">
-          <span class="reveal-mask"><span class="reveal-line delay-2 text-[#D9232E]">KEINE EMPFEHLUNG</span></span>
-          <span class="reveal-mask"><span class="reveal-line delay-3">FÜR DIE GESAMTSCHWEIZ.</span></span>
-        </h2>
-
-        <!-- Clean Two-Part Breakdown -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-white/15 pt-8 mb-12">
+        <!-- Verdict Banner -->
+        <div class="border-l-4 border-[#D9232E] bg-white/[0.04] p-5 sm:p-7 rounded-r mb-8">
           <div class="reveal-mask">
-            <div class="reveal-line delay-4">
-              <div class="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#E5A910] mb-2">
-                NACHVOLLZIEHBAR IN GENF
-              </div>
-              <p class="font-swiss text-base sm:text-xl text-white/85 leading-relaxed">
-                Für lokale Protestwählende, die Wohnungsnot, hohe Krankenkassenprämien und Kaufkraft unmittelbar ins Zentrum stellen.
-              </p>
-            </div>
-          </div>
-
-          <div class="reveal-mask md:border-l md:border-white/15 md:pl-8">
-            <div class="reveal-line delay-5">
-              <div class="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#D9232E] mb-2">
-                NICHT NACHHALTIG
-              </div>
-              <p class="font-swiss text-base sm:text-xl text-white/85 leading-relaxed">
-                Abschottung löst die Strukturprobleme einer vernetzten Grenzregion nicht — und in Bern stärkt das MCG lediglich den SVP-Block ohne eigene nationale Reformideen.
-              </p>
-            </div>
+            <h2 class="reveal-line delay-2 font-display font-extrabold uppercase leading-[1.05] tracking-tight text-[clamp(1.5rem,3.6vw,3rem)]">
+              Für die Gesamtschweiz <span class="text-[#D9232E]">KEINE Wahlempfehlung</span> — in Genf nur als gezieltes Protestsignal nachvollziehbar.
+            </h2>
           </div>
         </div>
 
-        <!-- Minimal Closing Footer -->
-        <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5 font-mono-tech text-xs tracking-[0.22em] uppercase text-white/55">
+        <!-- Two Balanced Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div class="tilt-target border border-white/15 bg-white/[0.03] p-5 sm:p-6 rounded">
+            <div class="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#E09F1F] font-bold mb-2">
+              NACHVOLLZIEHBAR FÜR WÄHLENDE, DIE...
+            </div>
+            <p class="font-swiss text-sm sm:text-lg text-white/85 leading-relaxed">
+              im Kanton Genf leben, unmittelbar von hohen Mieten, Prämien und Lohndruck betroffen sind und ein lokales Protestsignal setzen wollen.
+            </p>
+          </div>
+
+          <div class="tilt-target border border-[#D9232E]/40 bg-[#D9232E]/[0.06] p-5 sm:p-6 rounded">
+            <div class="font-mono-tech text-xs uppercase tracking-[0.18em] text-[#D9232E] font-bold mb-2">
+              NICHT EMPFEHLENSWERT, WEIL...
+            </div>
+            <p class="font-swiss text-sm sm:text-lg text-white/85 leading-relaxed">
+              Abschottung die Strukturprobleme einer eng vernetzten Grenzregion nicht löst — und das MCG in Bern ohne eigene Reformideen lediglich den SVP-Block verstärkt.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 font-mono-tech text-xs tracking-[0.2em] uppercase text-white/55">
           <span>DANKE FÜR DIE AUFMERKSAMKEIT // FRAGEN?</span>
-          <span class="text-[#E5A910]">MCG · VIERERGRUPPE</span>
+          <span class="text-[#E09F1F]">MCG · VIERERGRUPPE</span>
         </div>
       </div>
     </section>
@@ -896,74 +906,69 @@
 
   <script>
     /**
-     * =========================================================================
-     * 1. SPEAKER NOTES DATA (GERMAN — TAILORED FOR FREE SPEAKING & TOP GRADES)
-     * =========================================================================
+     * 1. SPEAKER NOTES DATA (GERMAN)
      */
     const SPEAKER_NOTES = [
       {
         title: "Folie 01 — Einstieg",
         points: [
           "Willkommen zu meinem Teil unseres Parteienporträts: Ich stelle euch das MCG vor — das «Mouvement Citoyen Genevois».",
-          "Der Slogan «Les Genevois d'abord» (Die Genfer zuerst) fasst die ganze DNA der Partei in drei Wörtern zusammen.",
-          "Es handelt sich um eine reine Genfer Regional- und Protestpartei, die es trotzdem bis nach Bern ins Bundeshaus geschafft hat."
+          "Der Slogan «Les Genevois d'abord» (Die Genfer zuerst) fasst die ganze Ausrichtung der Partei zusammen: Es ist eine reine Genfer Regional- und Protestpartei."
         ]
       },
       {
         title: "Folie 02 — Das Wichtigste in Kürze",
         points: [
-          "Das MCG wurde 2005 im Kanton Genf gegründet — hauptsächlich von unzufriedenen Ex-Mitgliedern von SVP, Liberalen und der alten Protestpartei Vigilance.",
-          "Politisch ist die Partei spannend: Gesellschaftlich und bei der Migration steht sie klar rechts-populistisch. Sozialpolitisch ist sie aber protektionistisch — sie unterstützt zum Beispiel Mindestlöhne und den Service Public, solange es den Einheimischen nützt.",
-          "Ihre drei grossen Kernthemen sind der Kampf gegen Grenzgänger, gegen die etablierte Genfer Politik und für tiefere Lebenskosten."
+          "Gegründet wurde das MCG 2005 im Kanton Genf von ehemaligen Mitgliedern von SVP, Liberalen und Vigilance.",
+          "Politisch ist die Partei gesellschaftlich und bei der Migration klar rechts-populistisch, sozialpolitisch aber protektionistisch — sie befürwortet etwa Mindestlöhne für Einheimische.",
+          "Drei Kernpfeiler: Kampf gegen Grenzgänger, Anti-Establishment und Kaufkraft/Wohnen."
         ]
       },
       {
         title: "Folie 03 — Kurzporträt: Eric Stauffer (& Kontrast Mauro Poggia)",
         points: [
-          "Kein Kopf hat das MCG so stark geprägt wie Mitgründer Eric Stauffer. Sein Markenzeichen war extreme Konfrontation: Schock-Plakate, Lautstärke und Wutausbrüche.",
-          "Berühmt-berüchtigt wurde ein TV-Eklat im Westschweizer Fernsehen RTS, als er einem politischen Gegner live vor der Kamera ein Glas Wasser ins Gesicht schüttete.",
-          "2017/18 verliess Stauffer die Partei nach einem heftigen internen Machtkampf. [Tipp: Klicke oben rechts auf «Kontrast heute: Mauro Poggia»] — Heute zeigt Ständerat Mauro Poggia ein viel seriöseres, regierungsfähiges Gesicht der Partei."
+          "Kein Kopf prägte das MCG so stark wie Mitgründer Eric Stauffer. Sein Markenzeichen: extreme Konfrontation, Schock-Plakate und Wutausbrüche.",
+          "Berühmt wurde ein TV-Eklat im Westschweizer Fernsehen RTS, als er einem Gegner live ein Glas Wasser ins Gesicht schüttete. 2017/18 verliess er die Partei nach einem Machtkampf.",
+          "Zum Vergleich (oben umschaltbar): Ständerat Mauro Poggia gibt dem MCG heute ein deutlich seriöseres, regierungsfähiges Gesicht."
         ]
       },
       {
-        title: "Folie 04 — Website-Check: mcge.ch (ersetzt Smartspider)",
+        title: "Folie 04 — Auswertung der Website mcge.ch",
         points: [
           "Da wir in der Vierergruppe den Smartspider weglassen, habe ich die offizielle Website mcge.ch ausgewertet.",
-          "[Tipp: Klicke die 3 Tabs im Browser-Fenster an] Im absoluten Zentrum steht der Schutz der Genfer Bevölkerung: Inländervorrang auf dem Arbeitsmarkt, Kampf gegen hohe Krankenkassenprämien und mehr Sicherheit.",
-          "Wirkung auf mich: Die Seite ist extrem kämpferisch und emotional aufgebaut. Man spürt sofort, dass sie frustrierte Wähler abholen will — gleichzeitig vereinfacht sie komplexe Grenzprobleme stark und wirkt eher wie ein Wahlkampf-Flyer als ein sachliches Programm."
+          "Im Zentrum stehen Inländervorrang auf dem Arbeitsmarkt, tiefere Krankenkassenprämien und Sicherheit.",
+          "Wirkung auf mich: Extrem kämpferisch und emotional — mobilisiert frustrierte Wählende sofort, vereinfacht komplexe Grenz-Probleme aber stark."
         ]
       },
       {
-        title: "Folie 05 — Aktuelle Parteistärke auf Bundesebene",
+        title: "Folie 05 — Aktuelle Parteistärke Bundesebene",
         points: [
-          "Schauen wir nach Bern: Bei den Wahlen 2023 feierte das MCG ein starkes Comeback und gewann 2 von 200 Sitzen im Nationalrat (Roger Golay und Daniel Sormanni).",
-          "Dazu kam der historische Gewinn von 1 Sitz im Ständerat durch Mauro Poggia. Weil man für eine eigene Fraktion mindestens 5 Sitze braucht, hat sich das MCG der SVP-Fraktion angeschlossen.",
-          "Schlussfolgerung: Mit 3 von 246 Sitzen (1,2 %) ist das MCG auf Schweizer Ebene ein politischer Zwerg — im Kanton Genf selbst (14 von 100 Sitzen im Grossen Rat) aber ein echtes Schwergewicht."
+          "In Bern hält das MCG aktuell 2 von 200 Sitzen im Nationalrat (Roger Golay, Daniel Sormanni) und 1 von 46 Sitzen im Ständerat (Mauro Poggia).",
+          "Weil für eine eigene Fraktion 5 Sitze nötig sind, hat sich das MCG der SVP-Fraktion angeschlossen.",
+          "Fazit: National mit 1,2 % Sitzanteil (3 von 246 Sitzen) eine kleine Regionalpartei, im Genfer Grossen Rat (14/100 Sitze) aber ein echter Machtfaktor."
         ]
       },
       {
         title: "Folie 06 — Pro- und Contra-Argumente",
         points: [
-          "Was spricht für das MCG? Es spricht reale Sorgen wie hohe Mieten, Prämien und Lohndruck offen an, statt sie schönzureden — und zwingt die etablierten Parteien zum Handeln.",
-          "Was spricht dagegen? Die Sündenbock-Politik gegen Grenzgänger greift zu kurz, weil Genfs Wirtschaft, Spitäler und Gastronomie ohne diese Arbeitskräfte gar nicht funktionieren würden. Ausserdem fehlen Lösungen für die Gesamtschweiz."
+          "Pro: Spricht reale Alltagssorgen wie Wohnungsnot, Prämien und Lohndruck offen an und setzt etablierte Parteien unter Druck.",
+          "Contra: Sündenbock-Politik gegen Grenzgänger greift zu kurz, da Genfs Wirtschaft auf sie angewiesen ist; zudem fehlen Konzepte für die Gesamtschweiz."
         ]
       },
       {
         title: "Folie 07 — Begründete Wahlempfehlung",
         points: [
-          "Mein klares Fazit: Für die Gesamtschweiz spreche ich keine Wahlempfehlung aus.",
-          "Für Genfer Wählerinnen und Wähler, die unmittelbar unter hohen Mieten und Lohndruck leiden, ist das MCG als lokales Protestsignal zwar nachvollziehbar.",
-          "Nachhaltig ist dieser Kurs aber nicht: Abschottung löst die Probleme einer eng vernetzten Grenzregion nicht, und in Bern verstärkt das MCG ohne eigene nationale Ideen letztlich nur den SVP-Block. Danke für eure Aufmerksamkeit!"
+          "Fazit: Für die Gesamtschweiz spreche ich keine Wahlempfehlung aus.",
+          "In Genf ist die Partei als lokales Protestsignal für direkt Betroffene nachvollziehbar — langfristig löst Abschottung aber keine Strukturprobleme einer Grenzregion."
         ]
       }
     ];
 
     /**
-     * =========================================================================
-     * 2. SLIDE NAVIGATION, ANIMATIONS & INTERACTIVE CONTROLS
-     * =========================================================================
+     * 2. SLIDE NAVIGATION, HUD, NOTES & THEATER/FULLSCREEN
      */
     const slides = Array.from(document.querySelectorAll('.slide'));
+    const dots = Array.from(document.querySelectorAll('.progress-dot'));
     const totalSlides = slides.length;
     let currentIndex = 0;
     let isTransitioning = false;
@@ -996,13 +1001,20 @@
       hudSection.textContent = section;
       progressBar.style.width = `${((index + 1) / totalSlides) * 100}%`;
 
-      // Adjust WebGL opacity subtly so light slides stay ultra-legible
+      dots.forEach((dot, idx) => {
+        if (idx === index) {
+          dot.className = 'progress-dot w-2.5 h-2.5 rounded-full bg-[#D9232E] transition-all cursor-pointer';
+        } else {
+          dot.className = 'progress-dot w-2 h-2 rounded-full bg-current opacity-30 hover:opacity-75 transition-all cursor-pointer';
+        }
+      });
+
       const canvas = document.getElementById('webgl-canvas');
       if (canvas) {
         if (index === 5) {
-          canvas.style.opacity = '0.18'; // Split screen clean focus
+          canvas.style.opacity = '0.15';
         } else if (theme === 'light') {
-          canvas.style.opacity = '0.32';
+          canvas.style.opacity = '0.28';
         } else {
           canvas.style.opacity = '0.85';
         }
@@ -1015,12 +1027,11 @@
         const target = parseInt(el.dataset.target, 10);
         let current = 0;
         el.textContent = '0';
-        const stepTime = 240;
         const timer = setInterval(() => {
           current += 1;
           el.textContent = String(current);
           if (current >= target) clearInterval(timer);
-        }, stepTime);
+        }, 220);
       });
     }
 
@@ -1044,11 +1055,10 @@
       updateSpeakerNotes(currentIndex);
 
       if (currentIndex === 4) {
-        setTimeout(animateCounters, 260);
+        animateCounters();
       }
 
-      // Update 3D WebGL Choreography Target
-      if (window.updateThreeFormation) {
+      if (typeof window.updateThreeFormation === 'function') {
         window.updateThreeFormation(currentIndex);
       }
 
@@ -1057,11 +1067,14 @@
       }, 650);
     }
 
-    // Button Controls
-    document.getElementById('btn-next').addEventListener('click', () => goToSlide(currentIndex + 1));
+    // Button & Dot Listeners
     document.getElementById('btn-prev').addEventListener('click', () => goToSlide(currentIndex - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goToSlide(currentIndex + 1));
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goToSlide(parseInt(dot.dataset.slide, 10)));
+    });
 
-    // Notes Drawer Toggle
+    // Speaker Notes Drawer Toggle
     function toggleNotes(forceClose = false) {
       if (forceClose) {
         notesDrawer.classList.remove('is-open');
@@ -1072,21 +1085,43 @@
     document.getElementById('btn-notes').addEventListener('click', () => toggleNotes());
     document.getElementById('btn-close-notes').addEventListener('click', () => toggleNotes(true));
 
-    // Fullscreen Toggle
-    function toggleFullscreen() {
+    // Fullscreen Toggle with Automatic CSS Theater-Mode Fallback
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+
+    function updateFullscreenButtonState(isActive) {
+      if (!btnFullscreen) return;
+      btnFullscreen.textContent = isActive ? '✕' : '⛶';
+      btnFullscreen.title = isActive ? 'Theater / Vollbild beenden (F / ESC)' : 'Theater / Vollbild (F)';
+    }
+
+    async function toggleFullscreen() {
+      if (document.body.classList.contains('theater-mode')) {
+        document.body.classList.remove('theater-mode');
+        updateFullscreenButtonState(false);
+        return;
+      }
+
       try {
         if (!document.fullscreenElement) {
-          document.documentElement.requestFullscreen();
+          await document.documentElement.requestFullscreen();
+          updateFullscreenButtonState(true);
         } else {
-          document.exitFullscreen();
+          await document.exitFullscreen();
+          updateFullscreenButtonState(false);
         }
       } catch (err) {
-        // Ignore if blocked by iframe sandbox
+        document.body.classList.toggle('theater-mode');
+        updateFullscreenButtonState(document.body.classList.contains('theater-mode'));
       }
     }
-    document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
 
-    // Keyboard Navigation
+    document.addEventListener('fullscreenchange', () => {
+      updateFullscreenButtonState(Boolean(document.fullscreenElement));
+    });
+
+    btnFullscreen.addEventListener('click', toggleFullscreen);
+
+    // Keyboard Controls
     window.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
         e.preventDefault();
@@ -1100,6 +1135,10 @@
         toggleFullscreen();
       } else if (e.key === 'Escape') {
         toggleNotes(true);
+        if (document.body.classList.contains('theater-mode')) {
+          document.body.classList.remove('theater-mode');
+          updateFullscreenButtonState(false);
+        }
       } else if (e.key >= '1' && e.key <= '7') {
         goToSlide(parseInt(e.key, 10) - 1);
       }
@@ -1113,16 +1152,14 @@
 
     window.addEventListener('touchend', (e) => {
       const deltaX = e.changedTouches[0].screenX - touchStartX;
-      if (deltaX < -55) goToSlide(currentIndex + 1);
-      if (deltaX > 55) goToSlide(currentIndex - 1);
+      if (deltaX < -50) goToSlide(currentIndex + 1);
+      if (deltaX > 50) goToSlide(currentIndex - 1);
     }, { passive: true });
 
     /**
-     * =========================================================================
-     * 3. INTERACTIVE SLIDE WIDGETS (SLIDE 3 TOGGLE, SLIDE 4 TABS, SLIDE 5 DOTS)
-     * =========================================================================
+     * 3. INTERACTIVE SLIDE WIDGETS
      */
-    // Slide 3: Eric Stauffer vs Mauro Poggia Interactive Switch
+    // Slide 3: Eric Stauffer vs Mauro Poggia Switcher
     const btnStauffer = document.getElementById('toggle-stauffer');
     const btnPoggia = document.getElementById('toggle-poggia');
     const panelStauffer = document.getElementById('panel-stauffer');
@@ -1131,22 +1168,22 @@
     btnStauffer.addEventListener('click', () => {
       panelStauffer.classList.remove('hidden');
       panelPoggia.classList.add('hidden');
-      btnStauffer.className = 'cursor-pointer px-3 py-1.5 bg-[#D9232E] text-white border border-[#D9232E] transition';
-      btnPoggia.className = 'cursor-pointer px-3 py-1.5 bg-transparent text-white/65 border border-white/20 hover:border-white/60 transition';
+      btnStauffer.className = 'cursor-pointer px-3 py-1.5 rounded-xs bg-[#D9232E] text-white border border-[#D9232E] transition';
+      btnPoggia.className = 'cursor-pointer px-3 py-1.5 rounded-xs bg-transparent text-white/70 border border-white/25 hover:border-white/70 transition';
     });
 
     btnPoggia.addEventListener('click', () => {
       panelPoggia.classList.remove('hidden');
       panelStauffer.classList.add('hidden');
-      btnPoggia.className = 'cursor-pointer px-3 py-1.5 bg-[#E5A910] text-[#0D0D0C] font-bold border border-[#E5A910] transition';
-      btnStauffer.className = 'cursor-pointer px-3 py-1.5 bg-transparent text-white/65 border border-white/20 hover:border-white/60 transition';
+      btnPoggia.className = 'cursor-pointer px-3 py-1.5 rounded-xs bg-[#E09F1F] text-[#121211] font-bold border border-[#E09F1F] transition';
+      btnStauffer.className = 'cursor-pointer px-3 py-1.5 rounded-xs bg-transparent text-white/70 border border-white/25 hover:border-white/70 transition';
     });
 
-    // Slide 4: Interactive mcge.ch Preview Tabs
+    // Slide 4: mcge.ch Focus Tabs
     const webTabContent = {
       arbeit: {
         title: "STOPP DEM LOHNDRUCK IN GENF.",
-        desc: "Zentrales Versprechen: Inländervorrang bei Genfer Stellenbesetzungen gegenüber über 100'000 französischen Grenzgängern."
+        desc: "Inländervorrang bei Stellenbesetzungen im Kanton Genf gegenüber über 100'000 französischen Grenzgängern."
       },
       kassen: {
         title: "PRÄMIEN-EXPLOSION STOPPEN.",
@@ -1174,7 +1211,7 @@
       });
     });
 
-    // Slide 5: Build 246-Dot Parliament Strip (2 Nationalrat Crimson + 1 Ständerat Gold)
+    // Slide 5: 246-Dot Parliament Strip
     const parliamentGrid = document.getElementById('parliament-grid');
     for (let i = 0; i < 246; i++) {
       const dot = document.createElement('div');
@@ -1185,9 +1222,7 @@
     }
 
     /**
-     * =========================================================================
-     * 4. ANTIGRAVITY 3D MOUSE PARALLAX / TILT PHYSICS
-     * =========================================================================
+     * 4. ANTIGRAVITY 3D MOUSE PARALLAX & TILT
      */
     const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
 
@@ -1197,183 +1232,171 @@
 
       const tiltEls = document.querySelectorAll('.slide.is-active .tilt-target');
       tiltEls.forEach(el => {
-        const rotY = mouse.targetX * 8;
-        const rotX = mouse.targetY * 6;
-        el.style.transform = `perspective(1200px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(8px)`;
+        const rotY = mouse.targetX * 6;
+        const rotX = mouse.targetY * 5;
+        el.style.transform = `perspective(1200px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(6px)`;
       });
     });
 
     /**
-     * =========================================================================
-     * 5. THREE.JS PERSISTENT 3D SWISS/GENEVA MONOLITH & ORBITAL NODES
-     * =========================================================================
+     * 5. THREE.JS 3D GENEVA MONOLITH & PARLIAMENT NODES (WITH GRACEFUL FALLBACK)
      */
     function initThreeScene() {
-      const canvas = document.getElementById('webgl-canvas');
-      if (!canvas || typeof THREE === 'undefined') return;
+      try {
+        const canvas = document.getElementById('webgl-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
 
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-      renderer.setSize(window.innerWidth, window.innerHeight);
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
-      camera.position.set(0, 0, 9);
-
-      // Lighting
-      const ambient = new THREE.AmbientLight(0xffffff, 0.55);
-      scene.add(ambient);
-
-      const keyLight = new THREE.DirectionalLight(0xD9232E, 1.8);
-      keyLight.position.set(6, 5, 6);
-      scene.add(keyLight);
-
-      const rimLight = new THREE.DirectionalLight(0xE5A910, 1.4);
-      rimLight.position.set(-6, -4, 4);
-      scene.add(rimLight);
-
-      // Master Sculpture Group
-      const monolithGroup = new THREE.Group();
-      scene.add(monolithGroup);
-
-      // 1. Central Swiss/Geneva Faceted Monolith (Split Crimson & Wireframe)
-      const coreGeo = new THREE.OctahedronGeometry(1.75, 0);
-      const coreMat = new THREE.MeshStandardMaterial({
-        color: 0x161615,
-        metalness: 0.72,
-        roughness: 0.25,
-        flatShading: true
-      });
-      const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-      monolithGroup.add(coreMesh);
-
-      // Outer Architectural Wireframe Cage (Geneva Crimson)
-      const wireGeo = new THREE.IcosahedronGeometry(2.35, 1);
-      const wireMat = new THREE.MeshBasicMaterial({
-        color: 0xD9232E,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.28
-      });
-      const wireMesh = new THREE.Mesh(wireGeo, wireMat);
-      monolithGroup.add(wireMesh);
-
-      // Heraldic Gold Orbital Ring
-      const ringGeo = new THREE.TorusGeometry(3.15, 0.015, 12, 96);
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: 0xE5A910,
-        transparent: true,
-        opacity: 0.45
-      });
-      const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-      ringMesh.rotation.x = Math.PI * 0.36;
-      monolithGroup.add(ringMesh);
-
-      // 2. Floating Antigravity Parliament Shards (246 subtle nodes, 3 bright crimson/gold)
-      const nodeGroup = new THREE.Group();
-      scene.add(nodeGroup);
-
-      const particleCount = 120;
-      const positions = new Float32Array(particleCount * 3);
-      for (let i = 0; i < particleCount; i++) {
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos((Math.random() * 2) - 1);
-        const r = 3.8 + Math.random() * 3.2;
-        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-        positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-        positions[i * 3 + 2] = r * Math.cos(phi);
-      }
-      const pGeo = new THREE.BufferGeometry();
-      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const pMat = new THREE.PointsMaterial({
-        color: 0x8E8C84,
-        size: 0.045,
-        transparent: true,
-        opacity: 0.55
-      });
-      const particleCloud = new THREE.Points(pGeo, pMat);
-      nodeGroup.add(particleCloud);
-
-      // 3 Highlighted MCG Seat Cubes orbiting in 3D
-      const seatGeo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
-      const seatRedMat = new THREE.MeshBasicMaterial({ color: 0xD9232E });
-      const seatGoldMat = new THREE.MeshBasicMaterial({ color: 0xE5A910 });
-
-      const seatNodes = [
-        new THREE.Mesh(seatGeo, seatRedMat),
-        new THREE.Mesh(seatGeo, seatRedMat),
-        new THREE.Mesh(seatGeo, seatGoldMat)
-      ];
-      seatNodes.forEach((mesh, i) => {
-        const angle = (i / 3) * Math.PI * 2;
-        mesh.position.set(Math.cos(angle) * 3.15, Math.sin(angle) * 1.1, Math.sin(angle) * 2.4);
-        nodeGroup.add(mesh);
-      });
-
-      // Choreographed 3D Formations per Slide (x, y, z, scale)
-      const formations = [
-        { x: 2.8, y: 0.1, z: 0, scale: 1.05 },   // Slide 01: Hero right-side monolith
-        { x: -3.6, y: -1.4, z: -2, scale: 0.85 },// Slide 02: Subtle left accent
-        { x: 3.1, y: -0.5, z: -0.5, scale: 1.1 },// Slide 03: High drama Stauffer
-        { x: 3.8, y: 1.4, z: -2.5, scale: 0.8 }, // Slide 04: Website light clean
-        { x: 0.0, y: 0.0, z: -1.2, scale: 1.3 }, // Slide 05: Parliament orbit wide
-        { x: 0.0, y: -2.2, z: -3.0, scale: 0.7 },// Slide 06: Minimal split background
-        { x: 2.6, y: 0.3, z: -0.4, scale: 1.15 } // Slide 07: Finale
-      ];
-
-      let targetForm = formations[0];
-
-      window.updateThreeFormation = function (slideIdx) {
-        targetForm = formations[slideIdx] || formations[0];
-      };
-
-      // Responsive Resize Handler
-      window.addEventListener('resize', () => {
-        camera.aspect = window.innerWidth / window.innerHeight;
-        camera.updateProjectionMatrix();
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
-      });
 
-      // 60fps Animation Loop
-      const clock = new THREE.Clock();
-      function animate() {
-        requestAnimationFrame(animate);
-        const t = clock.getElapsedTime();
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0, 9);
 
-        // Smooth mouse interpolation
-        mouse.x += (mouse.targetX - mouse.x) * 0.05;
-        mouse.y += (mouse.targetY - mouse.y) * 0.05;
+        const ambient = new THREE.AmbientLight(0xffffff, 0.55);
+        scene.add(ambient);
 
-        // Lerp monolith position & scale toward current slide formation
-        monolithGroup.position.x += (targetForm.x + mouse.x * 0.45 - monolithGroup.position.x) * 0.045;
-        monolithGroup.position.y += (targetForm.y + mouse.y * 0.35 + Math.sin(t * 0.9) * 0.15 - monolithGroup.position.y) * 0.045;
-        monolithGroup.position.z += (targetForm.z - monolithGroup.position.z) * 0.045;
+        const keyLight = new THREE.DirectionalLight(0xD9232E, 1.8);
+        keyLight.position.set(6, 5, 6);
+        scene.add(keyLight);
 
-        const s = monolithGroup.scale.x + (targetForm.scale - monolithGroup.scale.x) * 0.045;
-        monolithGroup.scale.set(s, s, s);
+        const rimLight = new THREE.DirectionalLight(0xE09F1F, 1.4);
+        rimLight.position.set(-6, -4, 4);
+        scene.add(rimLight);
 
-        // Kinetic continuous rotation
-        coreMesh.rotation.y = t * 0.24 + mouse.x * 0.5;
-        coreMesh.rotation.x = t * 0.14 - mouse.y * 0.4;
-        wireMesh.rotation.y = -t * 0.15;
-        wireMesh.rotation.z = t * 0.1;
-        ringMesh.rotation.z = t * 0.22;
+        const monolithGroup = new THREE.Group();
+        scene.add(monolithGroup);
 
-        nodeGroup.rotation.y = t * 0.08 + mouse.x * 0.25;
-        nodeGroup.rotation.x = mouse.y * 0.18;
+        const coreGeo = new THREE.OctahedronGeometry(1.7, 0);
+        const coreMat = new THREE.MeshStandardMaterial({
+          color: 0x181817,
+          metalness: 0.72,
+          roughness: 0.25,
+          flatShading: true
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        monolithGroup.add(coreMesh);
 
-        seatNodes.forEach((m, i) => {
-          m.rotation.x = t * 1.2 + i;
-          m.rotation.y = t * 0.9;
+        const wireGeo = new THREE.IcosahedronGeometry(2.3, 1);
+        const wireMat = new THREE.MeshBasicMaterial({
+          color: 0xD9232E,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.28
+        });
+        const wireMesh = new THREE.Mesh(wireGeo, wireMat);
+        monolithGroup.add(wireMesh);
+
+        const ringGeo = new THREE.TorusGeometry(3.1, 0.015, 12, 96);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0xE09F1F,
+          transparent: true,
+          opacity: 0.45
+        });
+        const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+        ringMesh.rotation.x = Math.PI * 0.36;
+        monolithGroup.add(ringMesh);
+
+        const nodeGroup = new THREE.Group();
+        scene.add(nodeGroup);
+
+        const particleCount = 110;
+        const positions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount; i++) {
+          const theta = Math.random() * Math.PI * 2;
+          const phi = Math.acos((Math.random() * 2) - 1);
+          const r = 3.8 + Math.random() * 3.0;
+          positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+          positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+          positions[i * 3 + 2] = r * Math.cos(phi);
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const pMat = new THREE.PointsMaterial({
+          color: 0x8E8C84,
+          size: 0.045,
+          transparent: true,
+          opacity: 0.55
+        });
+        const particleCloud = new THREE.Points(pGeo, pMat);
+        nodeGroup.add(particleCloud);
+
+        const seatGeo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
+        const seatRedMat = new THREE.MeshBasicMaterial({ color: 0xD9232E });
+        const seatGoldMat = new THREE.MeshBasicMaterial({ color: 0xE09F1F });
+
+        const seatNodes = [
+          new THREE.Mesh(seatGeo, seatRedMat),
+          new THREE.Mesh(seatGeo, seatRedMat),
+          new THREE.Mesh(seatGeo, seatGoldMat)
+        ];
+        seatNodes.forEach((mesh, i) => {
+          const angle = (i / 3) * Math.PI * 2;
+          mesh.position.set(Math.cos(angle) * 3.1, Math.sin(angle) * 1.1, Math.sin(angle) * 2.4);
+          nodeGroup.add(mesh);
         });
 
-        renderer.render(scene, camera);
-      }
+        const formations = [
+          { x: 2.7, y: 0.1, z: 0, scale: 1.02 },
+          { x: -3.5, y: -1.3, z: -2.0, scale: 0.85 },
+          { x: 3.0, y: -0.4, z: -0.5, scale: 1.08 },
+          { x: 3.7, y: 1.3, z: -2.4, scale: 0.8 },
+          { x: 0.0, y: 0.0, z: -1.2, scale: 1.25 },
+          { x: 0.0, y: -2.0, z: -3.0, scale: 0.7 },
+          { x: 2.5, y: 0.2, z: -0.4, scale: 1.1 }
+        ];
 
-      animate();
+        let targetForm = formations[0];
+
+        window.updateThreeFormation = function (slideIdx) {
+          targetForm = formations[slideIdx] || formations[0];
+        };
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          mouse.x += (mouse.targetX - mouse.x) * 0.05;
+          mouse.y += (mouse.targetY - mouse.y) * 0.05;
+
+          monolithGroup.position.x += (targetForm.x + mouse.x * 0.4 - monolithGroup.position.x) * 0.045;
+          monolithGroup.position.y += (targetForm.y + mouse.y * 0.3 + Math.sin(t * 0.9) * 0.14 - monolithGroup.position.y) * 0.045;
+          monolithGroup.position.z += (targetForm.z - monolithGroup.position.z) * 0.045;
+
+          const s = monolithGroup.scale.x + (targetForm.scale - monolithGroup.scale.x) * 0.045;
+          monolithGroup.scale.set(s, s, s);
+
+          coreMesh.rotation.y = t * 0.24 + mouse.x * 0.5;
+          coreMesh.rotation.x = t * 0.14 - mouse.y * 0.4;
+          wireMesh.rotation.y = -t * 0.15;
+          wireMesh.rotation.z = t * 0.1;
+          ringMesh.rotation.z = t * 0.22;
+
+          nodeGroup.rotation.y = t * 0.08 + mouse.x * 0.25;
+          nodeGroup.rotation.x = mouse.y * 0.18;
+
+          seatNodes.forEach((m, i) => {
+            m.rotation.x = t * 1.2 + i;
+            m.rotation.y = t * 0.9;
+          });
+
+          renderer.render(scene, camera);
+        }
+
+        animate();
+      } catch (e) {
+        console.warn('WebGL fallback active:', e);
+      }
     }
 
-    // Initialize everything cleanly on window load
     window.onload = function () {
       updateHUD(0);
       updateSpeakerNotes(0);
